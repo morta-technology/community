@@ -13,19 +13,20 @@ Send Revit schedules to Morta tables, edit the values in Morta, and bring the ch
 | | Version |
 | --- | --- |
 | **Tested with** | Revit 2027 and pyRevit 7.1.0 |
-| **pyRevit** | 7.1.0 or later recommended, using pyRevit's default IronPython engine |
-| **Revit** | Revit 2027 is tested. The extension is written to also handle the older Revit APIs, but earlier Revit versions have not been tested yet |
+| **pyRevit** | Install the latest pyRevit (tested on 7.1.0), using its default IronPython engine. If you already have pyRevit, update it if it is older than version 5. Revit 2025 and later need pyRevit 5 or later |
+| **Revit** | Tested on Revit 2027. Expected to work on Revit 2022 and later with a current pyRevit, but not yet tested on those versions |
 | **Windows** | Windows 10 or 11, with internet access to your Morta server |
 
-Use a pyRevit version that supports your Revit version. The
-[pyRevit releases page](https://github.com/pyrevitlabs/pyRevit/releases) lists which Revit versions each release
-supports. With pyRevit versions older than 7, the Morta windows may not follow Revit's dark theme.
+The latest pyRevit also supports older Revit versions, so there is no need to keep an old pyRevit. With pyRevit
+versions older than 7, the Morta windows stay light instead of following Revit's dark theme.
 
 ## Install
 
 ### 1. Install pyRevit (skip if you already have it)
 
-To check: open Revit and look for a **pyRevit** tab on the ribbon. If it is there, go to step 2.
+To check: open Revit and look for a **pyRevit** tab on the ribbon. If it is there, click the pyRevit logo at the
+left of that tab to see its version. Version 5 or later: go to step 2. Older than 5: install the latest version
+as below.
 
 1. Close Revit.
 2. Open the [pyRevit releases page](https://github.com/pyrevitlabs/pyRevit/releases) and download the installer
