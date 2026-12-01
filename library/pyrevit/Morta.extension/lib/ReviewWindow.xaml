@@ -1,0 +1,94 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Update schedule from Morta"
+        ShowInTaskbar="False"
+        Width="860" Height="600" MinWidth="640" MinHeight="420"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="24,20,24,20">
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock x:Name="heading_text" Text="Review changes" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="subtitle_text" Text="" Opacity="0.65" Margin="0,2,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Tick all" Height="32" MinWidth="90" Padding="16,0,16,0" Click="tick_all_clicked"/>
+            <Button Grid.Column="1" Content="Untick all" Height="32" MinWidth="90" Padding="16,0,16,0" Margin="8,0,0,0"
+                    Click="untick_all_clicked"/>
+            <TextBlock x:Name="hint_text" Grid.Column="2" Text="Nothing is written until you press Update model."
+                       Opacity="0.65" VerticalAlignment="Center" Margin="16,0,16,0" TextWrapping="Wrap"/>
+            <Button Grid.Column="3" Content="Cancel" Height="32" MinWidth="150" Padding="16,0,16,0" IsCancel="True"
+                    Click="cancel_clicked"/>
+            <Button x:Name="confirm_button" Grid.Column="4" Content="Update model" Height="32" MinWidth="150" Padding="16,0,16,0" Margin="8,0,0,0"
+                    IsDefault="True" Click="confirm_clicked"/>
+        </Grid>
+
+        <Expander x:Name="skipped_expander" DockPanel.Dock="Bottom" Margin="0,12,0,0" Visibility="Collapsed"
+                  Header="Skipped">
+            <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
+                <ItemsControl x:Name="skipped_list">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Opacity="0.8" TextWrapping="Wrap" Margin="4,2,4,2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Expander>
+
+        <ListView x:Name="changes_list" SelectionMode="Single"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  VirtualizingStackPanel.IsVirtualizing="True">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="" Width="44">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding checked}" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Element" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding element}" Opacity="0.8"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Field" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding field}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding field}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="In the model now" Width="220">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding old_text}" Foreground="#E0564B"
+                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding old_text}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="New value from Morta" Width="220">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding new_text}" Foreground="#2EA96B" FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding new_text}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
