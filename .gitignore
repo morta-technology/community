@@ -137,3 +137,5 @@ dmypy.json
 
 # Mac folders
 .DS_Store
+# The pyRevit extension keeps its shared code in a folder that pyRevit requires to be named lib.
+!library/pyrevit/Morta.extension/lib/

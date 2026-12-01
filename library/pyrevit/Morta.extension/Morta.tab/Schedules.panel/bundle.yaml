@@ -1,0 +1,7 @@
+# Button order on the panel (without this, pyRevit sorts them alphabetically).
+layout:
+  - Send Schedules
+  - Pull Changes
+  - "-----"
+  - Settings
+  - Update

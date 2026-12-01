@@ -1,0 +1,37 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Morta settings"
+        ShowInTaskbar="False"
+        Width="480" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24,20,24,20">
+        <TextBlock Text="API token" FontWeight="SemiBold"/>
+        <PasswordBox x:Name="token_box" Height="32" Margin="0,6,0,4" Padding="8,0,8,0"
+                     VerticalContentAlignment="Center" FontSize="13"/>
+        <TextBlock Text="Paste the API token from your Morta account. It is saved on this computer only."
+                   Opacity="0.65" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,18"/>
+
+        <TextBlock Text="Morta API address" FontWeight="SemiBold"/>
+        <TextBox x:Name="api_url_box" Height="32" Margin="0,6,0,4" Padding="8,0,8,0"
+                 VerticalContentAlignment="Center" FontSize="13"/>
+        <TextBlock Text="Keep the default unless your hubs are in another region, for example https://api.ca.morta.io for Canada."
+                   Opacity="0.65" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,18"/>
+
+        <TextBlock Text="Morta app address" FontWeight="SemiBold"/>
+        <TextBox x:Name="app_url_box" Height="32" Margin="0,6,0,4" Padding="8,0,8,0"
+                 VerticalContentAlignment="Center" FontSize="13"/>
+        <TextBlock Text="Used for the Open in Morta links."
+                   Opacity="0.65" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,18"/>
+
+        <TextBlock x:Name="status_text" Text="" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,14"
+                   Visibility="Collapsed"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
+            <Button x:Name="close_button" Content="Cancel" Height="32" MinWidth="150" Padding="16,0,16,0"
+                    Click="close_clicked"/>
+            <Button x:Name="save_button" Content="Test and save" Height="32" MinWidth="150" Padding="16,0,16,0"
+                    Margin="8,0,0,0" IsDefault="True" Click="save_clicked"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
