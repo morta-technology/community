@@ -6,6 +6,17 @@ and no type hints. It also stays valid Python 3 syntax so it can be compile-chec
 """
 import json
 
+import clr
+
+# 2026-12-14: Revit 2025+ runs on .NET 8, where these System.Net types are split into separate assemblies that
+# IronPython does not load by default ("Cannot import name SecurityProtocolType" on Revit 2026). On .NET Framework
+# (Revit 2024 and older) they all live in System.dll, so a failed reference there is harmless.
+for _assembly in ("System.Net.Primitives", "System.Net.ServicePoint", "System.Net.WebClient", "System.Net.Requests"):
+    try:
+        clr.AddReference(_assembly)
+    except Exception:
+        pass
+
 from System.Net import SecurityProtocolType, ServicePointManager, WebClient, WebException
 from System.Text import Encoding
 
